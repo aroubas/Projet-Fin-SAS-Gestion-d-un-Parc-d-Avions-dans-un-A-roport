@@ -3,8 +3,8 @@
 #include <stdlib.h>
 
 int idAvion = 1;
-int idAeroport =1;
-int nbrAvion =0;
+int idAeroport = 1;
+int nbrAvion = 0;
 
 typedef struct 
 {
@@ -19,7 +19,7 @@ typedef struct
   int capacite;
   char module[20];
   char status[20];
-  date dateav[20];
+  date dateav;
 
 }Avion;
 
@@ -27,50 +27,116 @@ typedef struct
 {
   int id;
   char name[20];
-  Avion Airplan[30];
+  Avion Airplans[30];
 }Aeroport;
 
 Aeroport addAeroport(){
   Aeroport A;
   printf("entrer lo nom d Aeroport:");
-  scanf("%s",A.name);
+  scanf(" %[^\n]",A.name);
   A.id=idAeroport++;
   return A;
 }
-Avion addAvion(Aeroport A){
+
+Avion addAvion(){
   Avion frsAv;
   frsAv.id=idAvion;
+ 
   printf("entrer module d Avion:");
   scanf("%s",frsAv.module);
 
-  printf("entrer status d Avion:");
+  printf("entrer status d Avion(En-vol-Disponible-Maintenance):");
   scanf("%s",frsAv.status);
   
   printf("entrer capacite d Avion:");
   scanf("%d",&frsAv.capacite);
 
   printf("entrer jour d Avion:");
-  scanf("%d",&frsAv.dateav[0].jour);
+  scanf("%d",&frsAv.dateav.jour);
 
   printf("entrer mois d Avion:");
-  scanf("%d",&frsAv.dateav[0].mois);
+  scanf("%d",&frsAv.dateav.mois);
 
   printf("entrer annee Avion:");
-  scanf("%d",&frsAv.dateav[0].annee);
+  scanf("%d",&frsAv.dateav.annee);
   idAvion++;
 
   return frsAv;
 }
+//todo
+Aeroport ModifierAirplanes(Aeroport A,int idsearch){
+  int found =0;
+  int choix;
+  for (int i = 0; i < nbrAvion; i++)
+  {
+    if (A.Airplans[i].id == idsearch)
+    {
+      found = 1;
+  printf("tu vas modifier?\n");
+  printf("1-module d Avion:\n");
+  printf("2-status d Avion(En-vol-Disponible-Maintenance):\n");
+  printf("3-capacite d Avion:\n");
+  printf("4-jour d Avion:\n");
+  printf("5-mois d Avion:\n");
+  printf("6-annee Avion:\n");
+  printf("entrer votre choix:");
+  scanf("%d",&choix);
+ switch (choix)
+ {
+ case 1:
+  printf("entrer nouveau module d\'avion:");
+  scanf("%s",A.Airplans[i].module);
+ break;
+  case 2:
+    printf("entrer nouveau status d\'avion(En-vol-Disponible-Maintenance):");
+    scanf("%s",A.Airplans[i].status);
+    printf("status avion modifiee\n");
+    break;
+  case 3:
+    printf("entrer nouveau capacite d\'avion:");
+    scanf(" %d",&A.Airplans[i].capacite);
+    printf("status avion modifiee\n");
+  break;
+  case 4:
+    printf("entrer nouveau jour d\'avion:");
+    scanf(" %d",&A.Airplans[i].dateav.jour);
+    printf("status avion modifiee\n");
+    break;
+  case 5:
+    printf("entrer nouveau mois d\'avion:");
+    scanf(" %d",&A.Airplans[i].dateav.mois);
+    printf("status avion modifiee\n");
+    break;
+  case 6:
+    printf("entrer nouveau annee\'avion:");
+    scanf(" %d",&A.Airplans[i].dateav.annee);
+    printf("status avion modifiee\n");
+    break;
+  default:
+    printf("choix invalide\n");
+  break;
+ }
+}
+}
+  if (!found)
+    {
+        printf("aucun avion avec ID %d\n",idsearch);
+    }  
+  return A;
+}
+
 void AfficherAeroportAvion(Aeroport A){
+  printf("\n");
   printf("--------AEROPORT-INFORMATION----------\n");
   printf("ID:%d | Name:%s\n",A.id,A.name);
   printf("--------AIRPLANE-LIST----------\n");
 
   for (int i = 0; i < nbrAvion; i++)
   {
-    Avion frsAv = A.Airplan[i];
-    printf("ID:%d | Module:%s | Status:%s | la date %d/%d/%d",frsAv.id,frsAv.module,frsAv.status,frsAv.dateav[0].jour,
-    frsAv.dateav[0].mois,frsAv.dateav[0].annee);
+    Avion frsAv = A.Airplans[i];
+    printf("ID:%d | Module:%s | Status:%s | la date %d/%d/%d\n",frsAv.id,frsAv.module,
+    frsAv.status,frsAv.dateav.jour,
+    frsAv.dateav.mois,frsAv.dateav.annee);
   }
   printf("\n");
 }
@@ -82,10 +148,12 @@ int main(){
 do
 {
   printf("\n--------------MENU----------------\n");
-  printf("1-ajouter Aeroport:\n");
-  printf("2-ajouter Avion:\n");
-  printf("3-Afficher Avion:\n");
-  printf("entrer votre choix:");
+  printf("    1-ajouter Aeroport:\n");
+  printf("    2-ajouter Avion:\n");
+  printf("    3-Afficher Avion:\n");
+  printf("    4-Modifier Avion:\n");
+  printf("    5-QUITTER.");
+  printf("----entrer votre choix:");
   scanf("%d",&choix);
   printf("\n");
 
@@ -95,16 +163,36 @@ case 1:
   aero1 = addAeroport();
   break;
 case 2:
-  aero1.Airplan[nbrAvion] = addAvion(aero1);
+if (nbrAvion <30)
+{
+  aero1.Airplans[nbrAvion] = addAvion();
   nbrAvion++;
+}else{
+  printf("The Aeroport is full!\n");
+}
   break;
 case 3:
+if (nbrAvion ==0)
+{
+  printf("Aeroport planes is empty\n");
+}else{
   AfficherAeroportAvion(aero1);
+}
+  break;
+case 4:{
+  int nvid;
+  printf("entrer avion ID tu vas modifier:\n");
+  scanf("%d",&nvid);
+  aero1 = ModifierAirplanes(aero1,nvid);
+}
+  break;
+case 5:
+  printf("Quitter.");
+  break;
 default:
 printf("choix invalide!");
   break;
 }
-} while (choix!=12);
-
+} while (choix!=5);
 return 0;
 }
