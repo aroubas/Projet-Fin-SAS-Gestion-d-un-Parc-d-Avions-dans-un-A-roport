@@ -175,19 +175,12 @@ int main(){
         nbrAvion++;
       }
       else
-      {
-        printf("The Aeroport is full!\n");
-      }
+      { printf("The Aeroport is full!\n");}
       break;
     case 3:
-      if (nbrAvion == 0)
-      {
-        printf("Aeroport planes is empty\n");
-      }
+      if (nbrAvion == 0){printf("Aeroport planes is empty\n");}
       else
-      {
-        AfficherAeroportAvion(aero1);
-      }
+      {AfficherAeroportAvion(aero1);}
       break;
     case 4:
     {
@@ -199,55 +192,27 @@ int main(){
     }
     break;
     case 5:{
-      int choixx;
-      printf("1-Par ID:\n");
-      printf("2-Par Module:\n");
-      printf("entrer votre choix:");
-      scanf("%d",&choixx);
-      if(choixx == 1)
+      char search [20];
+      printf("Entrer votre Module:");
+      scanf("%s", search);
+            
+      int found = 0;
+      for (int i = 0; i < nbrAvion; i++)
       {
-        int idsearch;
-        printf("Entrer votre ID:");
-        scanf("%d", &idsearch);
-
-        int found = 0;
-        for (int i = 0; i < nbrAvion; i++)
-        {
-          if (aero1.Airplans[i].id == idsearch)
-          {
-            found = 1;
-            Avion av = aero1.Airplans[i];
-            printf("ID : %d | Module : %s | capacity : %d | status : %s", av.id, av.module,
-                   av.capacite, av.status);
-            break;
-          }
-        }
-        if (choixx==2)
-          {
-            char search [20];
-            printf("Entrer votre Module:");
-            scanf("%s", search);
-            int found = 0;
-            for (int i = 0; i < nbrAvion; i++)
-            {
-              if (strcmp(aero1.Airplans[i].module,search)==0)
-              {
-              found = 1;
-              printf("ID : %d | Module : %s | capacity : %d | status : %s", av[i].id, av[i].module,
-              av[i].capacite, av[i].status);
-            break;
-          }
-        }
-      }
-      else{
-      printf("choix invalide!\n");
+      if (strcmp(aero1.Airplans[i].module,search)==0)
+      {
+      found = 1;
+      Avion av = aero1.Airplans[i];
+      printf("ID : %d | Module : %s | capacity : %d | status : %s", av.id, av.module,
+      av.capacite, av.status);
+      break;
       }
     }
   }
-      break;
-      case 6:
-      printf("Quitter.");
-      break;
+  break;
+  case 6:
+  printf("Quitter.");
+  break;
       default:
       printf("choix invalide!");
       break;
