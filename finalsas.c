@@ -1,100 +1,110 @@
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 
-int idaeroport = 1;
 int idAvion = 1;
-int nbrAvion = 1;
+int idAeroport =1;
+int nbrAvion =0;
 
-typedef struct{
+typedef struct 
+{
   int jour;
   int mois;
   int annee;
-}Date;
+}date;
 
-typedef struct{
+typedef struct 
+{
   int id;
+  int capacite;
   char module[20];
   char status[20];
-  int capacite;
-  Date dateEntree;
+  date dateav[20];
+
 }Avion;
 
-typedef struct{
+typedef struct
+{
   int id;
-  char nom[20];
-
-  Avion flotte[40];
+  char name[20];
+  Avion Airplan[30];
 }Aeroport;
 
-void errmessage(char message[]){
-  printf("%s",message);
+Aeroport addAeroport(){
+  Aeroport A;
+  printf("entrer lo nom d Aeroport:");
+  scanf("%s",A.name);
+  A.id=idAeroport++;
+  return A;
 }
+Avion addAvion(Aeroport A){
+  Avion frsAv;
+  frsAv.id=idAvion;
+  printf("entrer module d Avion:");
+  scanf("%s",frsAv.module);
 
-Aeroport ajouterAeroport(){
-  Aeroport a;
+  printf("entrer status d Avion:");
+  scanf("%s",frsAv.status);
+  
+  printf("entrer capacite d Avion:");
+  scanf("%d",&frsAv.capacite);
 
-  printf("Name of aeroport:");
-  scanf("%s",a.nom);
-  a.id = idaeroport++;
+  printf("entrer jour d Avion:");
+  scanf("%d",&frsAv.dateav[0].jour);
 
-  return a;
+  printf("entrer mois d Avion:");
+  scanf("%d",&frsAv.dateav[0].mois);
+
+  printf("entrer annee Avion:");
+  scanf("%d",&frsAv.dateav[0].annee);
+  idAvion++;
+
+  return frsAv;
 }
+void AfficherAeroportAvion(Aeroport A){
+  printf("--------AEROPORT-INFORMATION----------\n");
+  printf("ID:%d | Name:%s\n",A.id,A.name);
+  printf("--------AIRPLANE-LIST----------\n");
 
-void afficherAeroport(Aeroport a){
-  print("ID:%d et NOM : %s \n",a.id,a.nom);
-  printf("-------------Avions------------");
   for (int i = 0; i < nbrAvion; i++)
   {
-    printf("Avion %d=================\n",i+1);
-    printf("%d Module : %s | status : %s | capacite : %d |date d\'entree = %d/%d/%d",
-      a.flotte[i].id,a.flotte[i].module,a.flotte[i].capacite,a.flotte[i].dateEntree.jour,a.flotte[i].dateEntree.mois,a.flotte[i].dateEntree.annee);
+    Avion frsAv = A.Airplan[i];
+    printf("ID:%d | Module:%s | Status:%s | la date %d/%d/%d",frsAv.id,frsAv.module,frsAv.status,frsAv.dateav[0].jour,
+    frsAv.dateav[0].mois,frsAv.dateav[0].annee);
   }
+  printf("\n");
 }
 
-Avion ajouterAvion(Aeroport a){
-  
-  Avion av;
-  av.id = idAvion;
-  
-  av.id = idAvion++;
-  printf("Module:\n");
-  scanf("%s",av.module);
-
-  printf("Status:\n");
-  scanf("%s",av.status);
-
-  printf("capacite:\n");
-  scanf("%s",av.capacite);
-
-  printf("date d'entree jour:\n");
-  scanf("%d",av.dateEntree.jour);
-
-  printf("date d'entree mois\n");
-  scanf("%d",av.dateEntree.mois);
-
-  printf("date d'entree annee\n");
-  scanf("%d",av.dateEntree.annee);
-
-  return av;
-}
-
-Aeroport ajouterAvionAeroport(int id,Aeroport a){
-  afficherAeroport(a);
-  a.flotte[nbrAvion]=ajouterAvion(a);
-  nbrAvion++;
-
-  return a;
-}
-
-Avion findByID(int id,Aeroport a){
-  int isAbsent = 1;
-  int index = -1;
-  for (int i = 0; i < nbrAvion; i++)
-  {
-    
-  }
-}
 int main(){
 
-  return 0;
+  int choix=0;
+  Aeroport aero1;
+do
+{
+  printf("\n--------------MENU----------------\n");
+  printf("1-ajouter Aeroport:\n");
+  printf("2-ajouter Avion:\n");
+  printf("3-Afficher Avion:\n");
+  printf("entrer votre choix:");
+  scanf("%d",&choix);
+  printf("\n");
+
+switch (choix)
+{
+case 1:
+  aero1 = addAeroport();
+  break;
+case 2:
+  aero1.Airplan[nbrAvion] = addAvion(aero1);
+  nbrAvion++;
+  break;
+case 3:
+  AfficherAeroportAvion(aero1);
+default:
+printf("choix invalide!");
+  break;
+}
+} while (choix!=12);
+
+return 0;
 }
