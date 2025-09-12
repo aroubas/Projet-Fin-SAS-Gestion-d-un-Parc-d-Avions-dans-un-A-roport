@@ -21,24 +21,12 @@ typedef struct
   date dateav;
 } Avion;
 
-Avion av[30];
-
 typedef struct
 {
   int id;
   char name[20];
   Avion Airplans[30];
 } Aeroport;
-
-
-Aeroport addAeroport()
-{
-  Aeroport A;
-  printf("Entrer lo nom d Aeroport:");
-  scanf(" %[^\n]", A.name);
-  A.id = idAeroport++;
-  return A;
-}
 
 Avion addAvion()
 {
@@ -65,6 +53,15 @@ Avion addAvion()
   idAvion++;
 
   return av;
+}
+
+Aeroport addAeroport()
+{
+  Aeroport A;
+  printf("Entrer lo nom d Aeroport:");
+  scanf(" %[^\n]", A.name);
+  A.id = idAeroport++;
+  return A;
 }
 
 Aeroport ModifierAirplanes(Aeroport A, int idsearch)
@@ -152,7 +149,7 @@ Aeroport SupprimerAvion(Aeroport A,int idsearch){
   {if (A.Airplans[i].id == idsearch)
   {
     found =1;
-    for (int j = i ; i < nbrAvion-1; i++)
+    for (int j = i ; j < nbrAvion-1; j++)
     {
       A.Airplans[j] = A.Airplans[j+1];
     }
@@ -166,6 +163,42 @@ if (!found){
 }
 return A;
 }
+Aeroport trierparcapacite(Aeroport A){
+
+  for (int  i = 0; i < nbrAvion; i++)
+  {
+    for (int j = i+1; j < nbrAvion; j++)
+    {
+      if (A.Airplans[i].capacite>A.Airplans[j].capacite)
+      {
+        Avion temp = A.Airplans[i];
+        A.Airplans[i] = A.Airplans[j];
+        A.Airplans[j] = temp;
+      }
+    }
+  }
+printf("airplanes trier par capacite.\n");
+return A;
+}
+
+Aeroport trierparmodule(Aeroport A){
+
+  for (int  i = 0; i < nbrAvion-1; i++)
+  {
+    for (int j = i+1; j < nbrAvion; j++)
+    {
+      if (strcmp(A.Airplans[i].module,A.Airplans[j].module)>0)
+      {
+        Avion temp = A.Airplans[i];
+        A.Airplans[i] = A.Airplans[j];
+        A.Airplans[j] = temp;
+      }
+    }
+  }
+printf("airplanes trier par module\n");
+return A;
+}
+
 int main(){
   int choix = 0;
   Aeroport aero1;
@@ -178,7 +211,9 @@ int main(){
     printf("    4-Modifier Avion:\n");
     printf("    5-Search Avion:\n");
     printf("    6-Supprime Avion.\n");
-    printf("    7-QUITTER.\n");
+    printf("    7-Trier par capacite.\n");
+    printf("    8-Trier par modele.\n");
+    printf("    9-QUITTER.\n");
     printf("Entrer votre choix:");
     scanf("%d", &choix);
     printf("\n");
@@ -223,7 +258,7 @@ int main(){
       {
       found = 1;
       Avion av = aero1.Airplans[i];
-      printf("ID : %d | Module : %s | sieges capacity : %d | status : %s |la date Entree :%d/%d/%d" , av.id, av.module,
+      printf("ID : %d | Module : %s | sieges capacity : %d | status : %s |la date Entree :%d/%d/%d\n" , av.id, av.module,
       av.capacite, av.status, av.dateav.jour ,av.dateav.mois,av.dateav.annee);
       break;
       }
@@ -243,12 +278,20 @@ int main(){
   }
   break;
   case 7:
+  aero1=trierparcapacite(aero1);
+  AfficherAeroportAvion(aero1);
+  break;
+  case 8:
+  aero1 = trierparmodule(aero1);
+  AfficherAeroportAvion(aero1);
+  break;
+  case 9:
   printf("Quitter.");
   break;
-      default:
-      printf("choix invalide!");
+ default:
+     printf("choix invalide!");
       break;
     }
-  }while (choix != 7);
+  }while (choix != 9);
   return 0;
 }
