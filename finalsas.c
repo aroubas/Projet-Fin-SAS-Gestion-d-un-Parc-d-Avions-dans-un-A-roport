@@ -226,8 +226,15 @@ int main(){
     case 2:
       if (nbrAvion < 30)
       {
-        aero1.Airplans[nbrAvion] = addAvion();
-        nbrAvion++;
+        int n;
+        printf("Entrer les nombre avion tu vas ajouter:");
+        scanf("%d",&n);
+        for (int i = 0; i < n && nbrAvion<30; i++)
+        {
+          aero1.Airplans[nbrAvion] = addAvion();
+          nbrAvion++;
+          printf("\n");
+        }
       }
       else
       { printf("aeroport est pleine\n");}
