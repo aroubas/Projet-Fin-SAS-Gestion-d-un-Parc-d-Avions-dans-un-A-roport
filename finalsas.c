@@ -163,6 +163,9 @@ if (!found){
 }
 return A;
 }
+int numbertotalAvion(){
+  return nbrAvion;
+}
 Aeroport trierparcapacite(Aeroport A){
 
   for (int  i = 0; i < nbrAvion; i++)
@@ -213,7 +216,8 @@ int main(){
     printf("    6-Supprime Avion.\n");
     printf("    7-Trier par capacite.\n");
     printf("    8-Trier par modele.\n");
-    printf("    9-QUITTER.\n");
+    printf("    9-Statistiques(nombre Total d\'avion).\n");
+    printf("    10-QUITTER.\n");
     printf("Entrer votre choix:");
     scanf("%d", &choix);
     printf("\n");
@@ -293,12 +297,15 @@ int main(){
   AfficherAeroportAvion(aero1);
   break;
   case 9:
+  printf("nombre total d'avions:%d\n",numbertotalAvion());
+  break;
+  case 10:
   printf("Quitter.");
   break;
  default:
      printf("choix invalide!");
       break;
     }
-  }while (choix != 9);
+  }while (choix != 10);
   return 0;
 }
