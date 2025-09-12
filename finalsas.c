@@ -184,6 +184,15 @@ printf("airplanes trier par capacite.\n");
 return A;
 }
 
+int numberTotalcapacite(Aeroport A){
+  int sum =0;
+  for (int i = 0; i < nbrAvion; i++)
+  {
+    sum += A.Airplans[i].capacite;
+  }
+  return sum;
+}
+
 Aeroport trierparmodule(Aeroport A){
 
   for (int  i = 0; i < nbrAvion-1; i++)
@@ -217,7 +226,8 @@ int main(){
     printf("    7-Trier par capacite.\n");
     printf("    8-Trier par modele.\n");
     printf("    9-Statistiques(nombre Total d\'avion).\n");
-    printf("    10-QUITTER.\n");
+    printf("    10-Statistiques(nombre Total capacite sieges d\'avion).\n");
+    printf("    11-QUITTER.\n");
     printf("Entrer votre choix:");
     scanf("%d", &choix);
     printf("\n");
@@ -300,12 +310,15 @@ int main(){
   printf("nombre total d'avions:%d\n",numbertotalAvion());
   break;
   case 10:
+  printf("nombre total des sieges d'avions :%d\n",numberTotalcapacite(aero1));
+  break;
+  case 11:
   printf("Quitter.");
   break;
  default:
      printf("choix invalide!");
       break;
     }
-  }while (choix != 10);
+  }while (choix != 11);
   return 0;
 }
